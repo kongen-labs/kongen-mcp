@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kongenlabs-mcp"
+version = "1.0.4"
+description = "MCP server for the Kongen Labs Pattern Intelligence API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Kongen Labs", email = "dev@kongenlabs.life" },
+]
+keywords = ["mcp", "kongen", "pattern-intelligence", "llm", "reasoning"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.24.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["kongen_mcp"]
+
+[project.scripts]
+kongen-mcp = "kongen_mcp.server:main"
+
+[project.urls]
+Homepage = "https://kongenlabs.life"
+Documentation = "https://docs.kongenlabs.life"
+Repository = "https://github.com/kongen-labs/kongen-mcp"
+"Source" = "https://github.com/kongen-labs/kongen-mcp"
+"Issues" = "https://github.com/kongen-labs/kongen-mcp/issues"
